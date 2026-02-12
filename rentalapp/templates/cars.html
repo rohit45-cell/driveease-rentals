@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Cars - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">Browse Our Fleet</h1>
+                <p class="lead mb-4">Choose from our premium collection of luxury and economy cars</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filters Section -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form method="get" action="{% url 'cars' %}" id="car-filter-form">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-bold">Category</label>
+                            <select name="category" class="form-select">
+                                <option value="">All Categories</option>
+                                {% for key, value in categories %}
+                                    <option value="{{ key }}" {% if request.GET.category == key %}selected{% endif %}>{{ value }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-bold">Transmission</label>
+                            <select name="transmission" class="form-select">
+                                <option value="">All</option>
+                                {% for key, value in transmissions %}
+                                    <option value="{{ key }}" {% if request.GET.transmission == key %}selected{% endif %}>{{ value }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-bold">Fuel Type</label>
+                            <select name="fuel_type" class="form-select">
+                                <option value="">All</option>
+                                {% for key, value in fuel_types %}
+                                    <option value="{{ key }}" {% if request.GET.fuel_type == key %}selected{% endif %}>{{ value }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <label class="form-label fw-bold">Search</label>
+                            <div class="input-group">
+                                <input type="text" name="search" class="form-control" placeholder="Car name or brand..." value="{{ request.GET.search }}">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-muted">Price Range:</span>
+                                    <span class="fw-bold ms-2" id="price-value">
+                                        {% if request.GET.min_price and request.GET.max_price %}
+                                            ₹{{ request.GET.min_price }} - ₹{{ request.GET.max_price }}
+                                        {% else %}
+                                            All Prices
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'cars' %}" class="btn btn-outline-secondary btn-sm">
+                                        <i class="fas fa-undo me-1"></i>Clear Filters
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cars Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">Available Cars</h2>
+            <span class="text-muted">{{ cars|length }} cars found</span>
+        </div>
+        
+        <div class="row g-4">
+            {% for car in cars %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm hover-lift">
+                        {% if car.main_image %}
+                            <img src="{{ car.main_image.url }}" class="card-img-top" alt="{{ car.car_name }}" style="height: 220px; object-fit: cover;">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="{{ car.car_name }}" style="height: 220px; object-fit: cover;">
+                        {% endif %}
+                        
+                        {% if not car.availability_status %}
+                            <div class="position-absolute top-0 start-0 m-3">
+                                <span class="badge bg-danger px-3 py-2">Booked</span>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h5 class="card-title fw-bold mb-1">{{ car.brand }} {{ car.car_name }}</h5>
+                                    <p class="text-muted small mb-0">{{ car.model_year }} • {{ car.category }}</p>
+                                </div>
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                                    {{ car.category }}
+                                </span>
+                            </div>
+                            
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="small text-muted">
+                                    <i class="fas fa-cog me-1"></i> {{ car.transmission }}
+                                </span>
+                                <span class="small text-muted">
+                                    <i class="fas fa-gas-pump me-1"></i> {{ car.fuel_type }}
+                                </span>
+                                <span class="small text-muted">
+                                    <i class="fas fa-users me-1"></i> {{ car.seats }} seats
+                                </span>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="h4 fw-bold mb-0" style="color: var(--deep-blue);">₹ {{ car.price_per_day }}</span>
+                                    <span class="text-muted small">/day</span>
+                                </div>
+                                
+                                {% if car.availability_status %}
+                                    <a href="{% url 'car_detail' car.id %}" class="btn btn-primary rounded-pill px-4">
+                                        View Details <i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+                                {% else %}
+                                    <button class="btn btn-secondary rounded-pill px-4" disabled>
+                                        Unavailable
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-car fa-4x text-muted"></i>
+                        </div>
+                        <h3 class="fw-bold mb-3">No Cars Found</h3>
+                        <p class="text-muted mb-4">We couldn't find any cars matching your criteria. Try adjusting your filters.</p>
+                        <a href="{% url 'cars' %}" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-undo me-2"></i>Clear Filters
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-submit on filter change
+    const filterSelects = document.querySelectorAll('select[name="category"], select[name="transmission"], select[name="fuel_type"]');
+    filterSelects.forEach(select => {
+        select.addEventListener('change', function() {
+            document.getElementById('car-filter-form').submit();
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Users - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold mb-2">Manage Users</h2>
+            <p class="text-muted mb-0">Complete user management system</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm bg-primary bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Total Users</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ total_users }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm bg-success bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Active</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ active_users }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm bg-warning bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Verified</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ verified_users }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-id-card fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm bg-info bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Admins</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ admin_users }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-crown fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <form method="get" class="row g-3">
+                <div class="col-lg-4">
+                    <label class="form-label fw-bold">Search</label>
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="Search by name, email or phone..." value="{{ request.GET.search }}">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label fw-bold">Status</label>
+                    <select name="status" class="form-select" onchange="this.form.submit()">
+                        <option value="">All Users</option>
+                        <option value="active" {% if request.GET.status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="inactive" {% if request.GET.status == 'inactive' %}selected{% endif %}>Inactive</option>
+                        <option value="verified" {% if request.GET.status == 'verified' %}selected{% endif %}>Verified</option>
+                        <option value="unverified" {% if request.GET.status == 'unverified' %}selected{% endif %}>Unverified</option>
+                        <option value="admin" {% if request.GET.status == 'admin' %}selected{% endif %}>Admin</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 d-flex align-items-end">
+                    <a href="{% url 'manage_users' %}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-undo me-2"></i>Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+            <h5 class="fw-bold mb-0">User Management</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>User</th>
+                            <th>Contact</th>
+                            <th>License</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Verification</th>
+                            <th>Role</th>
+                            <th>Bookings</th>
+                            <th style="width: 150px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if user.profile_pic %}
+                                        <img src="{{ user.profile_pic.url }}" alt="{{ user.full_name }}"
+                                             class="rounded-circle me-3" style="width: 45px; height: 45px; object-fit: cover;">
+                                    {% else %}
+                                        <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center me-3"
+                                             style="width: 45px; height: 45px;">
+                                            <span class="fw-bold text-primary">{{ user.full_name|first }}</span>
+                                        </div>
+                                    {% endif %}
+                                    <div>
+                                        <h6 class="fw-bold mb-1">{{ user.full_name }}</h6>
+                                        <small class="text-muted">{{ user.email }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <i class="fas fa-phone text-muted me-1 small"></i>
+                                    <span>{{ user.phone }}</span>
+                                </div>
+                                {% if user.address %}
+                                    <small class="text-muted d-block mt-1">
+                                        <i class="fas fa-map-marker-alt text-muted me-1 small"></i>
+                                        {{ user.address|truncatechars:30 }}
+                                    </small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.driving_license %}
+                                    <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                                        <i class="fas fa-check-circle me-1"></i> Provided
+                                    </span>
+                                    <br>
+                                    <small class="text-muted">{{ user.driving_license|truncatechars:15 }}</small>
+                                {% else %}
+                                    <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2">
+                                        <i class="fas fa-exclamation-triangle me-1"></i> Not Provided
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="fw-bold">{{ user.date_joined|date:"d M Y" }}</span>
+                                <br>
+                                <small class="text-muted">{{ user.date_joined|timesince }} ago</small>
+                            </td>
+                            <td>
+                                {% if user.is_active %}
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fas fa-check-circle me-1"></i> Active
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger px-3 py-2">
+                                        <i class="fas fa-ban me-1"></i> Inactive
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.is_verified %}
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fas fa-badge-check me-1"></i> Verified
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning px-3 py-2">
+                                        <i class="fas fa-clock me-1"></i> Pending
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.is_superuser %}
+                                    <span class="badge bg-danger px-3 py-2">
+                                        <i class="fas fa-crown me-1"></i> Super Admin
+                                    </span>
+                                {% elif user.is_staff %}
+                                    <span class="badge bg-info px-3 py-2">
+                                        <i class="fas fa-shield-alt me-1"></i> Admin
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary px-3 py-2">
+                                        <i class="fas fa-user me-1"></i> User
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="fw-bold">{{ user.bookings.count }}</span>
+                                <br>
+                                <small class="text-muted">bookings</small>
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                        Actions
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'view_user_details' user.id %}">
+                                                <i class="fas fa-eye me-2 text-info"></i>View Details
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form method="post" action="{% url 'toggle_user_status' user.id %}" style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="dropdown-item">
+                                                    {% if user.is_active %}
+                                                        <i class="fas fa-ban me-2 text-warning"></i>Deactivate
+                                                    {% else %}
+                                                        <i class="fas fa-check-circle me-2 text-success"></i>Activate
+                                                    {% endif %}
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form method="post" action="{% url 'toggle_user_verification' user.id %}" style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="dropdown-item">
+                                                    {% if user.is_verified %}
+                                                        <i class="fas fa-times-circle me-2 text-warning"></i>Unverify
+                                                    {% else %}
+                                                        <i class="fas fa-badge-check me-2 text-success"></i>Verify
+                                                    {% endif %}
+                                                </button>
+                                            </form>
+                                        </li>
+                                        {% if not user.is_superuser %}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            {% if user.is_staff %}
+                                                <form method="post" action="{% url 'remove_admin' user.id %}" style="display: inline;">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="dropdown-item">
+                                                        <i class="fas fa-user-minus me-2 text-warning"></i>Remove Admin
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <form method="post" action="{% url 'make_user_admin' user.id %}" style="display: inline;">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="dropdown-item">
+                                                        <i class="fas fa-user-plus me-2 text-success"></i>Make Admin
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+                                        </li>
+                                        {% endif %}
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form method="post" action="{% url 'delete_user' user.id %}" 
+                                                  onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="dropdown-item text-danger">
+                                                    <i class="fas fa-trash me-2 text-danger"></i>Delete User
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center py-5">
+                                <div class="py-5">
+                                    <i class="fas fa-users fa-4x text-muted mb-3"></i>
+                                    <h4 class="fw-bold mb-2">No Users Found</h4>
+                                    <p class="text-muted mb-0">There are no registered users yet.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(45deg, var(--bs-primary) 0%, var(--bs-primary-dark) 100%);
+}
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+}
+</style>
+{% endblock %}

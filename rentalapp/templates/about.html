@@ -1,0 +1,792 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Startup Branding -->
+<section class="hero-section bg-primary text-white py-5 position-relative overflow-hidden">
+    <div class="container py-5 position-relative z-3">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <div class="mb-4">
+                    <span class="badge bg-gold text-dark px-4 py-3 rounded-pill fs-6">
+                        <i class="fas fa-crown me-2"></i>Est. 2026 by Ganesh M
+                    </span>
+                </div>
+                <h1 class="display-3 fw-bold mb-4 animate-fade-in">
+                    DriveEase Rentals
+                </h1>
+                <p class="lead mb-4 fs-3 fw-light">Your Trusted Partner in Premium Car Rentals</p>
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <span class="badge bg-white text-primary px-4 py-2 rounded-pill">
+                        <i class="fas fa-star me-2"></i>Startup 2026
+                    </span>
+                    <span class="badge bg-gold text-dark px-4 py-2 rounded-pill">
+                        <i class="fas fa-rocket me-2"></i>#DriveYourJourney
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Animated Background Elements -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10">
+        <i class="fas fa-circle position-absolute" style="top: 10%; left: 5%; font-size: 20px; color: rgba(255,255,255,0.2);"></i>
+        <i class="fas fa-circle position-absolute" style="top: 20%; right: 10%; font-size: 30px; color: rgba(255,255,255,0.2);"></i>
+        <i class="fas fa-car position-absolute" style="bottom: 15%; left: 15%; font-size: 40px; color: rgba(255,255,255,0.1);"></i>
+        <i class="fas fa-car position-absolute" style="top: 15%; right: 20%; font-size: 35px; color: rgba(255,255,255,0.1); transform: rotate(15deg);"></i>
+    </div>
+</section>
+
+<!-- Founder/Developer Section - Ganesh M -->
+<section class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <div class="position-relative">
+                    <!-- Ganesh M Profile Image - Replace with your image -->
+                    <div class="founder-image-wrapper rounded-4 overflow-hidden shadow-lg">
+                        <img src="{% static 'img/ga.png' %}" 
+                             alt="Ganesh M - Founder & CEO" 
+                             class="img-fluid w-100" 
+                             style="height: 450px; object-fit: cover; object-position: center;">
+                    </div>
+                    <!-- Experience Badge -->
+                    <div class="position-absolute bottom-0 start-0 bg-white p-4 rounded-4 shadow-lg" 
+                         style="transform: translate(-10%, 20%);">
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <div class="rounded-circle bg-gold d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-crown fa-2x text-dark"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <h3 class="h2 fw-bold mb-0" style="color: var(--deep-blue);">2026</h3>
+                                <p class="text-muted mb-0">Founded by</p>
+                                <span class="fw-bold text-primary">Ganesh M</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="ps-lg-4">
+                    <div class="mb-4">
+                        <span class="badge bg-primary mb-3 px-4 py-2 rounded-pill">
+                            <i class="fas fa-rocket me-2"></i>Startup Story 2026
+                        </span>
+                    </div>
+                    <h2 class="display-4 fw-bold mb-4">Meet the Founder</h2>
+                    <h3 class="h2 fw-bold mb-3" style="color: var(--deep-blue);">Ganesh M</h3>
+                    <p class="lead mb-4">Visionary Entrepreneur & Full-Stack Developer</p>
+                    
+                    <div class="founder-story mb-4 p-4 bg-white rounded-4 shadow-sm">
+                        <p class="mb-3 fs-5">"I started DriveEase Rentals in 2026 with a simple vision: to revolutionize the car rental industry through technology, transparency, and exceptional customer experience. What began as a solo project has now grown into a trusted platform serving hundreds of customers."</p>
+                        <footer class="blockquote-footer mt-2 fs-6">Ganesh M, <cite title="Source Title">Founder & CEO</cite></footer>
+                    </div>
+                    
+                    <div class="row g-4 mt-3">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                        <i class="fas fa-code text-primary fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Full-Stack Developer</h6>
+                                    <small class="text-muted">Django • React • Cloud</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                                        <i class="fas fa-briefcase text-success fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">5+ Years Experience</h6>
+                                    <small class="text-muted">Tech Leadership</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                                        <i class="fas fa-graduation-cap text-warning fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Computer Science</h6>
+                                    <small class="text-muted">Engineering Graduate</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-info bg-opacity-10 p-3">
+                                        <i class="fas fa-trophy text-info fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Startup Winner</h6>
+                                    <small class="text-muted">Tech Innovation 2026</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-5">
+                        <h6 class="fw-bold mb-3">Connect with the Founder</h6>
+                        <div class="d-flex gap-3">
+                            <a href="https://www.linkedin.com/in/ganesh-murugan-b86674295" target="_blank" class="btn btn-outline-primary rounded-pill px-4">
+                                <i class="fab fa-linkedin-in me-2"></i>LinkedIn
+                            </a>
+                            <a href="https://github.com/rohit45-cell" target="_blank" class="btn btn-outline-dark rounded-pill px-4">
+                                <i class="fab fa-github me-2"></i>GitHub
+                            </a>
+                            <a href="https://ganesh45.netlify.app/" target="_blank" class="btn btn-outline-info rounded-pill px-4">
+                                <i class="fas fa-briefcase me-2"></i>Portfolio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story - Updated with 2026 Timeline -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="{% static 'img/f2.png' %}" 
+                         alt="Our Story" class="img-fluid rounded-4 shadow-lg">
+                    <!-- Startup Launch Badge -->
+                    <div class="position-absolute top-0 start-0 bg-gold p-4 rounded-4 shadow-lg" 
+                         style="transform: translate(-10%, -10%);">
+                        <div class="text-center">
+                            <i class="fas fa-rocket fa-3x text-dark mb-2"></i>
+                            <h4 class="fw-bold mb-0 text-dark">2026</h4>
+                            <p class="small text-dark mb-0">Launch Year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold mb-4">Our Startup Journey</h2>
+                <div class="mb-4">
+                    <span class="badge bg-primary mb-3 px-4 py-2 rounded-pill">
+                        <i class="fas fa-calendar-alt me-2"></i>Founded in 2026
+                    </span>
+                </div>
+                <p class="lead mb-4">DriveEase Rentals was founded in 2026 by Ganesh M with a bold vision: to create India's most innovative car rental platform.</p>
+                <div class="timeline-wrapper mt-5">
+                    <div class="timeline-item d-flex mb-4">
+                        <div class="timeline-icon me-3">
+                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fas fa-lightbulb text-white"></i>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h5 class="fw-bold mb-1">January 2026</h5>
+                            <p class="text-muted mb-0">The idea was born - A vision to revolutionize car rentals</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item d-flex mb-4">
+                        <div class="timeline-icon me-3">
+                            <div class="rounded-circle bg-success d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fas fa-code text-white"></i>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h5 class="fw-bold mb-1">March 2026</h5>
+                            <p class="text-muted mb-0">Development began - Building the platform from scratch</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item d-flex mb-4">
+                        <div class="timeline-icon me-3">
+                            <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fas fa-rocket text-white"></i>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h5 class="fw-bold mb-1">June 2026</h5>
+                            <p class="text-muted mb-0">Official launch - DriveEase Rentals goes live!</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item d-flex">
+                        <div class="timeline-icon me-3">
+                            <div class="rounded-circle bg-info d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fas fa-trophy text-white"></i>
+                            </div>
+                        </div>
+                        <div class="timeline-content">
+                            <h5 class="fw-bold mb-1">December 2026</h5>
+                            <p class="text-muted mb-0">500+ customers served and growing!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-lg h-100 hover-lift">
+                    <div class="card-body p-5">
+                        <div class="display-4 mb-4" style="color: var(--deep-blue);">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="fw-bold mb-4">Our Mission</h3>
+                        <p class="text-muted mb-4 fs-5">To provide seamless, affordable, and premium car rental experiences that exceed customer expectations through innovation, transparency, and exceptional service.</p>
+                        <div class="mt-auto">
+                            <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill">
+                                <i class="fas fa-check-circle me-2"></i>Customer First
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-lg h-100 hover-lift">
+                    <div class="card-body p-5">
+                        <div class="display-4 mb-4" style="color: var(--deep-blue);">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="fw-bold mb-4">Our Vision</h3>
+                        <p class="text-muted mb-4 fs-5">To become India's most preferred car rental platform, known for quality, reliability, and innovation in mobility solutions.</p>
+                        <div class="mt-auto">
+                            <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill">
+                                <i class="fas fa-star me-2"></i>Market Leader by 2030
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Core Values -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary mb-3 px-4 py-2 rounded-pill">
+                <i class="fas fa-heart me-2"></i>Our DNA
+            </span>
+            <h2 class="display-5 fw-bold mb-3">Core Values</h2>
+            <p class="lead text-muted">The principles that guide everything we do at DriveEase</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card h-100 p-4 rounded-4 text-center">
+                    <div class="value-icon-wrapper mb-4">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Quality</h4>
+                    <p class="text-muted mb-0">We maintain the highest standards in our fleet and services, ensuring every vehicle is premium and well-maintained.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card h-100 p-4 rounded-4 text-center">
+                    <div class="value-icon-wrapper mb-4">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Trust</h4>
+                    <p class="text-muted mb-0">Transparent pricing and honest communication with every customer, building long-term relationships.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card h-100 p-4 rounded-4 text-center">
+                    <div class="value-icon-wrapper mb-4">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Innovation</h4>
+                    <p class="text-muted mb-0">Constantly evolving to provide better booking experiences through cutting-edge technology.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="value-card h-100 p-4 rounded-4 text-center">
+                    <div class="value-icon-wrapper mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">Customer First</h4>
+                    <p class="text-muted mb-0">Your satisfaction is our top priority. We go above and beyond for every customer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section - Updated with Ganesh M as Founder -->
+<section class="py-5 bg-light">
+    <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="badge bg-primary mb-3 px-4 py-2 rounded-pill">
+                <i class="fas fa-users me-2"></i>Leadership Team
+            </span>
+            <h2 class="display-5 fw-bold mb-3">Meet the Founders</h2>
+            <p class="lead text-muted">The passionate team behind DriveEase Rentals</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="team-card h-100">
+                    <div class="team-card-image-wrapper">
+                        <img src="{% static 'img/ga.png' %}" 
+                             alt="Ganesh M - Founder & CEO" 
+                             class="team-card-img">
+                        <div class="team-card-overlay">
+                            <div class="team-card-social">
+                                <a href="https://www.linkedin.com/in/ganesh-murugan-b86674295" target="_blank" class="social-icon-team">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="https://github.com/rohit45-cell" target="_blank" class="social-icon-team">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://ganesh45.netlify.app/" target="_blank" class="social-icon-team">
+                                    <i class="fas fa-briefcase"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-card-content text-center">
+                        <h4 class="fw-bold mb-1">Ganesh M</h4>
+                        <p class="text-primary mb-2">Founder & CEO</p>
+                        <p class="text-muted small mb-3">Full-Stack Developer • Startup Founder 2026</p>
+                        <div class="team-badges">
+                            <span class="badge bg-gold text-dark me-1">2026</span>
+                            <span class="badge bg-primary">Founder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section - Updated with Real Data -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--deep-blue) 0%, #1e3a8a 100%);">
+    <div class="container py-4">
+        <div class="row g-4 text-white text-center">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-item">
+                    <i class="fas fa-users fa-3x mb-3 opacity-75"></i>
+                    <div class="display-3 fw-bold mb-2 counter" data-target="500">0</div>
+                    <p class="mb-0 fs-5">Happy Customers</p>
+                    <small class="text-white-50">Since 2026</small>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-item">
+                    <i class="fas fa-car fa-3x mb-3 opacity-75"></i>
+                    <div class="display-3 fw-bold mb-2 counter" data-target="50">0</div>
+                    <p class="mb-0 fs-5">Premium Cars</p>
+                    <small class="text-white-50">In Fleet</small>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-item">
+                    <i class="fas fa-map-marker-alt fa-3x mb-3 opacity-75"></i>
+                    <div class="display-3 fw-bold mb-2 counter" data-target="15">0</div>
+                    <p class="mb-0 fs-5">Cities Covered</p>
+                    <small class="text-white-50">Pan India</small>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-item">
+                    <i class="fas fa-clock fa-3x mb-3 opacity-75"></i>
+                    <div class="display-3 fw-bold mb-2">24/7</div>
+                    <p class="mb-0 fs-5">Customer Support</p>
+                    <small class="text-white-50">Always Here</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action - Startup Style -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="cta-startup-wrapper rounded-5 p-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-gold text-dark mb-3 px-4 py-2 rounded-pill">
+                        <i class="fas fa-rocket me-2"></i>Startup 2026
+                    </span>
+                    <h2 class="display-5 fw-bold text-white mb-3">Ready to experience the DriveEase difference?</h2>
+                    <p class="lead text-white-50 mb-lg-0 fs-4">Join hundreds of satisfied customers who trust our platform for their rental needs.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'cars' %}" class="btn btn-gold btn-lg px-5 py-3 rounded-pill">
+                        Browse Our Fleet
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    <p class="text-white-50 small mt-2">No hidden charges • Instant booking</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ========================================
+   FOUNDER SECTION STYLES
+   ======================================== */
+.founder-image-wrapper {
+    position: relative;
+    border: 5px solid white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.founder-story {
+    border-left: 5px solid var(--accent-gold);
+    background: white;
+}
+
+.bg-gold {
+    background-color: var(--accent-gold) !important;
+}
+
+/* ========================================
+   TIMELINE STYLES
+   ======================================== */
+.timeline-wrapper {
+    position: relative;
+    padding-left: 20px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-icon {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-content {
+    flex: 1;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #dee2e6;
+}
+
+/* ========================================
+   VALUE CARDS
+   ======================================== */
+.value-card {
+    background: white;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(10,36,114,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.value-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(10,36,114,0.1);
+    border-color: var(--accent-gold);
+}
+
+.value-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--accent-gold) 0%, #ffd700 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.value-icon-wrapper i {
+    font-size: 35px;
+    color: var(--deep-blue);
+}
+
+/* ========================================
+   TEAM CARDS
+   ======================================== */
+.team-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(10,36,114,0.15);
+}
+
+.team-card-image-wrapper {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+
+.team-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.team-card:hover .team-card-img {
+    transform: scale(1.1);
+}
+
+.team-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(10,36,114,0.9), transparent);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 30px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .team-card-overlay {
+    opacity: 1;
+}
+
+.team-card-social {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon-team {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep-blue);
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.social-icon-team:hover {
+    background: var(--accent-gold);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.team-card-content {
+    padding: 25px;
+}
+
+.team-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ========================================
+   HOVER LIFT
+   ======================================== */
+.hover-lift {
+    transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(10,36,114,0.15) !important;
+}
+
+/* ========================================
+   CTA STARTUP STYLES
+   ======================================== */
+.cta-startup-wrapper {
+    background: linear-gradient(135deg, var(--deep-blue) 0%, #0f0f3d 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-startup-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+   background-image: url("{% static 'img/f2.png' %}");
+background-position: center;
+background-size: cover;
+background-repeat: no-repeat;
+
+    opacity: 0.1;
+    animation: zoomInOut 20s infinite alternate;
+}
+
+@keyframes zoomInOut {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* ========================================
+   STATS COUNTER
+   ======================================== */
+.stat-item {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.counter {
+    animation: countUp 1s ease-out;
+}
+
+@keyframes countUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+}
+
+/* ========================================
+   DARK MODE SUPPORT
+   ======================================== */
+.dark-mode .value-card,
+.dark-mode .team-card,
+.dark-mode .founder-story {
+    background: #2d2d2d;
+    color: #fff;
+}
+
+.dark-mode .value-card p,
+.dark-mode .team-card p,
+.dark-mode .founder-story p {
+    color: #adb5bd !important;
+}
+
+.dark-mode .timeline-content {
+    border-bottom-color: #404040;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 991px) {
+    .founder-image-wrapper img {
+        height: 350px !important;
+    }
+    
+    .position-absolute.bottom-0.start-0 {
+        position: relative !important;
+        transform: none !important;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .display-3 {
+        font-size: 2.5rem;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .display-5 {
+        font-size: 1.8rem;
+    }
+    
+    .team-card-image-wrapper {
+        height: 300px;
+    }
+}
+</style>
+
+<!-- Counter Animation Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    
+    const animateCounter = (counter) => {
+        const updateCount = () => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const count = parseInt(counter.innerText);
+            const increment = Math.trunc(target / speed);
+            
+            if (count < target) {
+                counter.innerText = count + increment + 1;
+                setTimeout(updateCount, 10);
+            } else {
+                counter.innerText = target;
+            }
+        };
+        
+        updateCount();
+    };
+    
+    // Intersection Observer for counters
+    const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = parseInt(counter.getAttribute('data-target'));
+                counter.innerText = '0';
+                animateCounter(counter);
+                observer.unobserve(counter);
+            }
+        });
+    }, observerOptions);
+    
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+});
+</script>
+{% endblock %}

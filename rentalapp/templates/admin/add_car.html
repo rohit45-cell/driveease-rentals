@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add New Car - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2 class="fw-bold mb-1">Add New Car</h2>
+                            <p class="text-muted mb-0">Add a new vehicle to your rental fleet</p>
+                        </div>
+                        <a href="{% url 'manage_cars' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Fleet
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data" id="addCarForm" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Basic Information -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Basic Information</h5>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Car Name <span class="text-danger">*</span></label>
+                                    {{ form.car_name }}
+                                    <div class="invalid-feedback">Please enter car name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Brand <span class="text-danger">*</span></label>
+                                    {{ form.brand }}
+                                    <div class="invalid-feedback">Please enter brand name.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Model Year <span class="text-danger">*</span></label>
+                                    {{ form.model_year }}
+                                    <div class="invalid-feedback">Please enter valid model year.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Category <span class="text-danger">*</span></label>
+                                    {{ form.category }}
+                                    <div class="invalid-feedback">Please select category.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Seats <span class="text-danger">*</span></label>
+                                    {{ form.seats }}
+                                    <div class="invalid-feedback">Please enter number of seats.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Specifications -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Specifications</h5>
+                            <div class="row g-4">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Transmission <span class="text-danger">*</span></label>
+                                    {{ form.transmission }}
+                                    <div class="invalid-feedback">Please select transmission.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Fuel Type <span class="text-danger">*</span></label>
+                                    {{ form.fuel_type }}
+                                    <div class="invalid-feedback">Please select fuel type.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Price Per Day (₹) <span class="text-danger">*</span></label>
+                                    {{ form.price_per_day }}
+                                    <div class="invalid-feedback">Please enter valid price.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Images -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Images</h5>
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Main Image <span class="text-danger">*</span></label>
+                                    {{ form.main_image }}
+                                    <small class="text-muted d-block mt-1">Upload high-quality image (JPG, PNG, WEBP)</small>
+                                    <div class="invalid-feedback">Please select main image.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Gallery Images</label>
+                                    <input type="file" name="gallery_images" multiple class="form-control" accept="image/*">
+                                    <small class="text-muted d-block mt-1">You can select multiple images for gallery</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Description</h5>
+                            <div class="row">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Car Description <span class="text-danger">*</span></label>
+                                    {{ form.description }}
+                                    <small class="text-muted d-block mt-1">Provide detailed description of the car features</small>
+                                    <div class="invalid-feedback">Please enter description.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Availability -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                {{ form.availability_status }}
+                                <label class="form-check-label fw-bold" for="{{ form.availability_status.id_for_label }}">
+                                    Available for Booking
+                                </label>
+                                <small class="text-muted d-block ms-4">Uncheck this if the car is currently not available</small>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                <i class="fas fa-save me-2"></i>Add Car to Fleet
+                            </button>
+                            <a href="{% url 'manage_cars' %}" class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+(function() {
+    'use strict';
+    var forms = document.querySelectorAll('.needs-validation');
+    Array.prototype.slice.call(forms).forEach(function(form) {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        }, false);
+    });
+})();
+
+// Preview main image before upload
+document.addEventListener('DOMContentLoaded', function() {
+    const mainImageInput = document.querySelector('input[name="main_image"]');
+    
+    if (mainImageInput) {
+        mainImageInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // You can add image preview here if needed
+                    console.log('Image selected');
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Reports - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold mb-2">Reports & Analytics</h2>
+            <p class="text-muted mb-0">Download detailed reports and analyze business performance</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Revenue Reports -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                <i class="fas fa-chart-line fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold mb-0">Revenue Reports</h5>
+                            <p class="text-muted mb-0">Financial analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'download_report' 'daily' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-calendar-day text-primary me-2"></i>
+                                Daily Revenue Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                        <a href="{% url 'download_report' 'monthly' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                Monthly Revenue Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                        <a href="{% url 'download_report' 'yearly' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-calendar text-primary me-2"></i>
+                                Yearly Revenue Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fleet Reports -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                                <i class="fas fa-car fa-2x text-success"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold mb-0">Fleet Reports</h5>
+                            <p class="text-muted mb-0">Car performance analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'download_report' 'cars' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-trophy text-success me-2"></i>
+                                Most Booked Cars
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Reports -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                                <i class="fas fa-calendar-check fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold mb-0">Booking Reports</h5>
+                            <p class="text-muted mb-0">Booking analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'download_report' 'bookings' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-list-alt text-warning me-2"></i>
+                                All Bookings Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Reports -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-info bg-opacity-10 p-3">
+                                <i class="fas fa-users fa-2x text-info"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold mb-0">User Reports</h5>
+                            <p class="text-muted mb-0">Customer analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'download_report' 'users' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-user-check text-info me-2"></i>
+                                All Users Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Reports -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-danger bg-opacity-10 p-3">
+                                <i class="fas fa-credit-card fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold mb-0">Payment Reports</h5>
+                            <p class="text-muted mb-0">Transaction analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'download_report' 'payments' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-exchange-alt text-danger me-2"></i>
+                                All Payments Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Reports -->
+        <div class="col-xl-4 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-secondary bg-opacity-10 p-3">
+                                <i class="fas fa-star fa-2x text-secondary"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="fw-bold mb-0">Review Reports</h5>
+                            <p class="text-muted mb-0">Feedback analytics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush">
+                        <a href="{% url 'download_report' 'reviews' %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <span>
+                                <i class="fas fa-comment text-secondary me-2"></i>
+                                All Reviews Report
+                            </span>
+                            <span class="badge bg-primary">CSV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Quick Business Summary</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="bg-light p-4 rounded-3">
+                                <span class="text-muted d-block">Today's Revenue</span>
+                                <span class="h3 fw-bold text-primary">₹ 0</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light p-4 rounded-3">
+                                <span class="text-muted d-block">This Month</span>
+                                <span class="h3 fw-bold text-success">₹ 0</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light p-4 rounded-3">
+                                <span class="text-muted d-block">This Year</span>
+                                <span class="h3 fw-bold text-info">₹ 0</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="bg-light p-4 rounded-3">
+                                <span class="text-muted d-block">Total Revenue</span>
+                                <span class="h3 fw-bold text-warning">₹ 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

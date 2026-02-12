@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Audit Logs - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-2">Audit Logs</h2>
+                <p class="text-muted mb-0">Track all administrative actions</p>
+            </div>
+            <div>
+                <span class="badge bg-primary px-4 py-3 fs-6">
+                    <i class="fas fa-history me-2"></i>Total Logs: {{ total_logs }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <form method="get" class="row g-3">
+                <div class="col-lg-4">
+                    <label class="form-label fw-bold">Search</label>
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="Search by admin, details, object..." value="{{ request.GET.search }}">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label fw-bold">Action</label>
+                    <select name="action" class="form-select" onchange="this.form.submit()">
+                        <option value="">All Actions</option>
+                        {% for key, value in action_choices %}
+                            <option value="{{ key }}" {% if request.GET.action == key %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-2 d-flex align-items-end">
+                    <a href="{% url 'audit_logs' %}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-undo me-2"></i>Clear
+                    </a>
+                </div>
+                <div class="col-lg-3 d-flex align-items-end justify-content-end">
+                    <form method="post" action="{% url 'clear_audit_logs' %}" 
+                          onsubmit="return confirm('Are you sure you want to clear all audit logs? This action cannot be undone.');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="fas fa-trash me-2"></i>Clear All Logs
+                        </button>
+                    </form>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logs Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+            <h5 class="fw-bold mb-0">System Audit Trail</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Admin User</th>
+                            <th>Action</th>
+                            <th>Target</th>
+                            <th>Object ID</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                        <tr>
+                            <td>
+                                <span class="fw-bold">{{ log.timestamp|date:"d M Y" }}</span>
+                                <br>
+                                <small class="text-muted">{{ log.timestamp|time:"h:i:s A" }}</small>
+                                <br>
+                                <small class="text-muted">{{ log.timestamp|timesince }} ago</small>
+                            </td>
+                            <td>
+                                {% if log.admin_user %}
+                                    <div class="d-flex align-items-center">
+                                        {% if log.admin_user.profile_pic %}
+                                            <img src="{{ log.admin_user.profile_pic.url }}" alt="{{ log.admin_user.full_name }}"
+                                                 class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                        {% else %}
+                                            <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center me-2"
+                                                 style="width: 30px; height: 30px;">
+                                                <span class="fw-bold text-primary">{{ log.admin_user.full_name|first }}</span>
+                                            </div>
+                                        {% endif %}
+                                        <div>
+                                            <span class="fw-bold">{{ log.admin_user.full_name }}</span>
+                                            <br>
+                                            <small class="text-muted">{{ log.admin_user.email }}</small>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <span class="text-muted">System</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if log.action == 'CREATE' %}
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fas fa-plus-circle me-1"></i>CREATE
+                                    </span>
+                                {% elif log.action == 'UPDATE' %}
+                                    <span class="badge bg-info px-3 py-2">
+                                        <i class="fas fa-edit me-1"></i>UPDATE
+                                    </span>
+                                {% elif log.action == 'DELETE' %}
+                                    <span class="badge bg-danger px-3 py-2">
+                                        <i class="fas fa-trash me-1"></i>DELETE
+                                    </span>
+                                {% elif log.action == 'APPROVE' %}
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fas fa-check-circle me-1"></i>APPROVE
+                                    </span>
+                                {% elif log.action == 'REJECT' %}
+                                    <span class="badge bg-warning px-3 py-2">
+                                        <i class="fas fa-times-circle me-1"></i>REJECT
+                                    </span>
+                                {% elif log.action == 'CANCEL' %}
+                                    <span class="badge bg-danger px-3 py-2">
+                                        <i class="fas fa-ban me-1"></i>CANCEL
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary px-3 py-2">{{ log.action }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="fw-bold">{{ log.target_object }}</span>
+                            </td>
+                            <td>
+                                <code>{{ log.object_id }}</code>
+                            </td>
+                            <td>
+                                <span class="text-muted">{{ log.details }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="py-5">
+                                    <i class="fas fa-history fa-4x text-muted mb-3"></i>
+                                    <h4 class="fw-bold mb-2">No Audit Logs Found</h4>
+                                    <p class="text-muted mb-0">There are no audit logs in the system.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(45deg, var(--bs-primary) 0%, var(--bs-primary-dark) 100%);
+}
+code {
+    background: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+</style>
+{% endblock %}

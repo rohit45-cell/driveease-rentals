@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Bookings - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">My Bookings</h2>
+            <p class="text-muted">View and manage all your car rentals</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Car</th>
+                                    <th>Pickup Date</th>
+                                    <th>Drop Date</th>
+                                    <th>Duration</th>
+                                    <th>Total Price</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in bookings %}
+                                <tr>
+                                    <td>
+                                        <span class="fw-bold">{{ booking.booking_id }}</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            {% if booking.car.main_image %}
+                                                <img src="{{ booking.car.main_image.url }}" 
+                                                     alt="{{ booking.car.car_name }}" 
+                                                     style="width: 50px; height: 40px; object-fit: cover; border-radius: 4px;"
+                                                     class="me-3">
+                                            {% endif %}
+                                            <div>
+                                                <strong>{{ booking.car.brand }} {{ booking.car.car_name }}</strong>
+                                                <br>
+                                                <small class="text-muted">{{ booking.car.model_year }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ booking.pickup_date|date:"d M Y" }}</td>
+                                    <td>{{ booking.drop_date|date:"d M Y" }}</td>
+                                    <td>{{ booking.total_days }} days</td>
+                                    <td><strong>₹ {{ booking.total_price }}</strong></td>
+                                    <td>
+                                        {% if booking.status == 'PENDING' %}
+                                            <span class="badge bg-warning px-3 py-2">Pending</span>
+                                        {% elif booking.status == 'APPROVED' %}
+                                            <span class="badge bg-success px-3 py-2">Approved</span>
+                                        {% elif booking.status == 'COMPLETED' %}
+                                            <span class="badge bg-info px-3 py-2">Completed</span>
+                                        {% elif booking.status == 'CANCELLED' %}
+                                            <span class="badge bg-danger px-3 py-2">Cancelled</span>
+                                        {% elif booking.status == 'REJECTED' %}
+                                            <span class="badge bg-dark px-3 py-2">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if booking.payment_status == 'PAID' %}
+                                            <span class="badge bg-success px-3 py-2">
+                                                <i class="fas fa-check-circle me-1"></i>Paid
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-warning px-3 py-2">
+                                                <i class="fas fa-clock me-1"></i>Pending
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group">
+                                            <a href="{% url 'booking_detail' booking.booking_id %}" 
+                                               class="btn btn-sm btn-outline-primary" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            {% if booking.payment_status == 'PAID' %}
+                                                <a href="{% url 'download_invoice' booking.booking_id %}" 
+                                                   class="btn btn-sm btn-outline-success" title="Download Invoice">
+                                                    <i class="fas fa-file-pdf"></i>
+                                                </a>
+                                            {% endif %}
+                                            {% if booking.status == 'PENDING' or booking.status == 'APPROVED' %}
+                                                <a href="{% url 'cancel_booking' booking.booking_id %}" 
+                                                   class="btn btn-sm btn-outline-danger" title="Cancel Booking">
+                                                    <i class="fas fa-times"></i>
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="9" class="text-center py-5">
+                                        <i class="fas fa-car fa-4x text-muted mb-3"></i>
+                                        <h4>No Bookings Found</h4>
+                                        <p class="text-muted mb-4">You haven't made any bookings yet.</p>
+                                        <a href="{% url 'cars' %}" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-search me-2"></i>Browse Cars
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

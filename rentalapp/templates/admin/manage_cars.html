@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Cars - Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-2">Manage Cars</h2>
+                <p class="text-muted mb-0">Complete control over your fleet</p>
+            </div>
+            <a href="{% url 'add_car' %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus-circle me-2"></i>Add New Car
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-4 col-md-4">
+            <div class="card border-0 shadow-sm bg-primary bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Total Cars</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ total_cars }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-car fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-4">
+            <div class="card border-0 shadow-sm bg-success bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Available</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ available_cars }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4 col-md-4">
+            <div class="card border-0 shadow-sm bg-warning bg-gradient text-white">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-white-50 mb-2">Booked</h6>
+                            <h2 class="display-6 fw-bold mb-0">{{ booked_cars }}</h2>
+                        </div>
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                            <i class="fas fa-calendar-check fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <form method="get" class="row g-3">
+                <div class="col-lg-4">
+                    <label class="form-label fw-bold">Search</label>
+                    <div class="input-group">
+                        <input type="text" name="search" class="form-control" placeholder="Search by car name or brand..." value="{{ request.GET.search }}">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label fw-bold">Category</label>
+                    <select name="category" class="form-select" onchange="this.form.submit()">
+                        <option value="">All Categories</option>
+                        {% for key, value in categories %}
+                            <option value="{{ key }}" {% if request.GET.category == key %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-lg-3">
+                    <label class="form-label fw-bold">Status</label>
+                    <select name="status" class="form-select" onchange="this.form.submit()">
+                        <option value="">All Status</option>
+                        <option value="available" {% if request.GET.status == 'available' %}selected{% endif %}>Available</option>
+                        <option value="booked" {% if request.GET.status == 'booked' %}selected{% endif %}>Booked</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 d-flex align-items-end">
+                    <a href="{% url 'manage_cars' %}" class="btn btn-outline-secondary w-100">
+                        <i class="fas fa-undo me-2"></i>Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cars Table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 pt-4 px-4">
+            <h5 class="fw-bold mb-0">Fleet Management</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr>
+                            <th style="width: 80px;">Image</th>
+                            <th>Car Details</th>
+                            <th>Category</th>
+                            <th>Specifications</th>
+                            <th>Price/Day</th>
+                            <th>Status</th>
+                            <th>Bookings</th>
+                            <th style="width: 120px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for car in cars %}
+                        <tr>
+                            <td>
+                                {% if car.main_image %}
+                                    <img src="{{ car.main_image.url }}" alt="{{ car.car_name }}" 
+                                         class="rounded-3" style="width: 80px; height: 60px; object-fit: cover;">
+                                {% else %}
+                                    <div class="bg-light rounded-3 d-flex align-items-center justify-content-center" 
+                                         style="width: 80px; height: 60px;">
+                                        <i class="fas fa-car fa-2x text-muted"></i>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <h6 class="fw-bold mb-1">{{ car.brand }} {{ car.car_name }}</h6>
+                                <small class="text-muted">{{ car.model_year }} • ID: {{ car.id }}</small>
+                                <br>
+                                <small class="text-muted">Added: {{ car.created_at|date:"d M Y" }}</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                                    {{ car.get_category_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <small>
+                                    <i class="fas fa-cog text-muted me-1"></i> {{ car.get_transmission_display }}<br>
+                                    <i class="fas fa-gas-pump text-muted me-1"></i> {{ car.get_fuel_type_display }}<br>
+                                    <i class="fas fa-users text-muted me-1"></i> {{ car.seats }} Seats
+                                </small>
+                            </td>
+                            <td>
+                                <h6 class="fw-bold mb-0" style="color: var(--deep-blue);">₹ {{ car.price_per_day }}</h6>
+                                <small class="text-muted">per day</small>
+                            </td>
+                            <td>
+                                {% if car.availability_status %}
+                                    <span class="badge bg-success px-3 py-2">
+                                        <i class="fas fa-check-circle me-1"></i>Available
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger px-3 py-2">
+                                        <i class="fas fa-times-circle me-1"></i>Booked
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="fw-bold">{{ car.bookings.count }}</span>
+                                <br>
+                                <small class="text-muted">bookings</small>
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                        Actions
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'edit_car' car.id %}">
+                                                <i class="fas fa-edit me-2 text-primary"></i>Edit
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <form method="post" action="{% url 'toggle_car_availability' car.id %}" style="display: inline;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="dropdown-item">
+                                                    {% if car.availability_status %}
+                                                        <i class="fas fa-ban me-2 text-warning"></i>Mark Unavailable
+                                                    {% else %}
+                                                        <i class="fas fa-check-circle me-2 text-success"></i>Mark Available
+                                                    {% endif %}
+                                                </button>
+                                            </form>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'car_detail' car.id %}" target="_blank">
+                                                <i class="fas fa-eye me-2 text-info"></i>View on Site
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item text-danger" href="{% url 'delete_car' car.id %}">
+                                                <i class="fas fa-trash me-2 text-danger"></i>Delete
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="py-5">
+                                    <i class="fas fa-car fa-4x text-muted mb-3"></i>
+                                    <h4 class="fw-bold mb-2">No Cars Found</h4>
+                                    <p class="text-muted mb-4">Your fleet is empty. Start by adding your first car.</p>
+                                    <a href="{% url 'add_car' %}" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-plus-circle me-2"></i>Add Your First Car
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(45deg, var(--bs-primary) 0%, var(--bs-primary-dark) 100%);
+}
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+}
+.table td {
+    vertical-align: middle;
+}
+</style>
+{% endblock %}

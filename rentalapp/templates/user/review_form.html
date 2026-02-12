@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Write a Review - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Write a Review</h2>
+                        <p class="text-muted">Share your experience with {{ car.brand }} {{ car.car_name }}</p>
+                    </div>
+                    
+                    <div class="row align-items-center mb-4">
+                        <div class="col-md-4">
+                            {% if car.main_image %}
+                                <img src="{{ car.main_image.url }}" alt="{{ car.car_name }}" 
+                                     class="img-fluid rounded-3">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2" 
+                                     alt="{{ car.car_name }}" class="img-fluid rounded-3">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="fw-bold mb-1">{{ car.brand }} {{ car.car_name }}</h4>
+                            <p class="text-muted mb-2">{{ car.model_year }} • {{ car.category }}</p>
+                            <div class="d-flex align-items-center">
+                                <span class="text-muted me-2">Price:</span>
+                                <span class="h5 fw-bold" style="color: var(--deep-blue);">₹ {{ car.price_per_day }}/day</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Rating</label>
+                            <div class="rating-stars mb-2">
+                                <div class="d-flex gap-2">
+                                    <input type="radio" name="rating" value="5" id="star5" class="d-none" required>
+                                    <label for="star5" class="rating-label" data-rating="5">
+                                        <i class="far fa-star"></i>
+                                    </label>
+                                    <input type="radio" name="rating" value="4" id="star4" class="d-none">
+                                    <label for="star4" class="rating-label" data-rating="4">
+                                        <i class="far fa-star"></i>
+                                    </label>
+                                    <input type="radio" name="rating" value="3" id="star3" class="d-none">
+                                    <label for="star3" class="rating-label" data-rating="3">
+                                        <i class="far fa-star"></i>
+                                    </label>
+                                    <input type="radio" name="rating" value="2" id="star2" class="d-none">
+                                    <label for="star2" class="rating-label" data-rating="2">
+                                        <i class="far fa-star"></i>
+                                    </label>
+                                    <input type="radio" name="rating" value="1" id="star1" class="d-none">
+                                    <label for="star1" class="rating-label" data-rating="1">
+                                        <i class="far fa-star"></i>
+                                    </label>
+                                </div>
+                                <span class="ms-3" id="rating-text">Click to rate</span>
+                            </div>
+                            {% if form.rating.errors %}
+                                <div class="invalid-feedback d-block">{{ form.rating.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Your Review</label>
+                            {{ form.comment }}
+                            {% if form.comment.errors %}
+                                <div class="invalid-feedback d-block">{{ form.comment.errors }}</div>
+                            {% endif %}
+                            <small class="text-muted">Share details about your experience with this car</small>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Review
+                            </button>
+                            <a href="{% url 'car_detail' car.id %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.rating-stars {
+    display: flex;
+    align-items: center;
+}
+
+.rating-label {
+    font-size: 30px;
+    cursor: pointer;
+    color: #ddd;
+    transition: color 0.2s;
+}
+
+.rating-label:hover,
+.rating-label:hover ~ .rating-label,
+input:checked ~ .rating-label {
+    color: #ffc107;
+}
+
+input:checked + .rating-label i,
+input:checked ~ .rating-label i {
+    font-weight: 900;
+    color: #ffc107;
+}
+
+.rating-label i {
+    transition: all 0.2s;
+}
+
+.rating-label:hover i {
+    transform: scale(1.1);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const stars = document.querySelectorAll('.rating-label');
+    const ratingText = document.getElementById('rating-text');
+    
+    stars.forEach((star, index) => {
+        star.addEventListener('mouseenter', function() {
+            const rating = this.dataset.rating;
+            const texts = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+            ratingText.textContent = texts[rating - 1];
+        });
+        
+        star.addEventListener('mouseleave', function() {
+            const checked = document.querySelector('input[name="rating"]:checked');
+            if (checked) {
+                const rating = checked.value;
+                const texts = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+                ratingText.textContent = texts[rating - 1];
+            } else {
+                ratingText.textContent = 'Click to rate';
+            }
+        });
+        
+        star.addEventListener('click', function() {
+            const rating = this.dataset.rating;
+            const texts = ['Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+            ratingText.textContent = texts[rating - 1];
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0A2472 0%, #1e3a8a 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .content {
+            background: #ffffff;
+            padding: 40px 30px;
+            border: 1px solid #e9ecef;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+        }
+        .payment-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+        .success-icon {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .success-icon i {
+            font-size: 64px;
+            color: #28a745;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        .detail-value {
+            color: #0A2472;
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DriveEase Rentals</h1>
+            <p>Drive Your Journey with Confidence</p>
+        </div>
+        
+        <div class="content">
+            <div class="success-icon">
+                <span style="font-size: 64px;">✅</span>
+            </div>
+            
+            <h2 style="color: #28a745; font-size: 24px; text-align: center; margin-bottom: 10px;">Payment Successful!</h2>
+            <p style="font-size: 16px; text-align: center; margin-bottom: 30px;">Your payment has been processed successfully.</p>
+            
+            <div class="payment-details">
+                <h3 style="color: #0A2472; font-size: 20px; margin-top: 0; margin-bottom: 20px;">💰 Payment Details</h3>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Payment ID:</span>
+                    <span class="detail-value">{{ payment.payment_id }}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Booking ID:</span>
+                    <span class="detail-value">{{ payment.booking.booking_id }}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Amount:</span>
+                    <span class="detail-value">₹ {{ payment.amount|floatformat:2 }}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value">{{ payment.get_payment_method_display }}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Transaction Date:</span>
+                    <span class="detail-value">{{ payment.transaction_date|date:"d F Y, h:i A" }}</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value" style="color: #28a745;">{{ payment.status }}</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="http://127.0.0.1:8000/booking/{{ payment.booking.booking_id }}/" style="display: inline-block; background: #0A2472; color: white; text-decoration: none; padding: 14px 35px; border-radius: 50px; font-weight: 600;">
+                    View Booking →
+                </a>
+            </div>
+            
+            <div class="footer">
+                <p>© 2026 DriveEase Rentals. All rights reserved.</p>
+                <p style="margin-top: 10px;">Designed & Developed by <strong style="color: #F4B942;">Ganesh-45</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

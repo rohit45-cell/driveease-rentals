@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book {{ car.brand }} {{ car.car_name }} - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg mb-4">
+                <div class="card-body p-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="fw-bold mb-0">Book Your Car</h3>
+                        <span class="badge bg-primary px-4 py-2 fs-6">Step 1 of 2</span>
+                    </div>
+                    
+                    <div class="row mb-4 p-4 bg-light rounded-4">
+                        <div class="col-md-4">
+                            {% if car.main_image %}
+                                <img src="{{ car.main_image.url }}" alt="{{ car.car_name }}" 
+                                     class="img-fluid rounded-3" style="height: 150px; width: 100%; object-fit: cover;">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2" 
+                                     alt="{{ car.car_name }}" class="img-fluid rounded-3"
+                                     style="height: 150px; width: 100%; object-fit: cover;">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="fw-bold mb-1">{{ car.brand }} {{ car.car_name }}</h4>
+                            <p class="text-muted mb-2">{{ car.model_year }} • {{ car.get_category_display }}</p>
+                            <div class="d-flex gap-3 mb-3">
+                                <span class="badge bg-light text-dark">
+                                    <i class="fas fa-cog text-primary me-1"></i> {{ car.get_transmission_display }}
+                                </span>
+                                <span class="badge bg-light text-dark">
+                                    <i class="fas fa-gas-pump text-primary me-1"></i> {{ car.get_fuel_type_display }}
+                                </span>
+                                <span class="badge bg-light text-dark">
+                                    <i class="fas fa-users text-primary me-1"></i> {{ car.seats }} Seats
+                                </span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="h4 fw-bold mb-0" style="color: var(--deep-blue);">₹ {{ car.price_per_day }}</span>
+                                <span class="text-muted ms-2">/ day</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form method="post" id="bookingForm" class="needs-validation" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar-plus text-primary me-2"></i>Pickup Date
+                                </label>
+                                {{ form.pickup_date }}
+                                <div class="invalid-feedback">
+                                    Please select a valid pickup date.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar-check text-primary me-2"></i>Drop Date
+                                </label>
+                                {{ form.drop_date }}
+                                <div class="invalid-feedback">
+                                    Please select a valid drop date.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-map-marker-alt text-primary me-2"></i>Pickup Location
+                                </label>
+                                {{ form.pickup_location }}
+                                <div class="invalid-feedback">
+                                    Please enter pickup location.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-flag-checkered text-primary me-2"></i>Drop Location
+                                </label>
+                                {{ form.drop_location }}
+                                <div class="invalid-feedback">
+                                    Please enter drop location.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-4 bg-primary bg-opacity-10 rounded-4" id="priceCalculation">
+                            <div class="row align-items-center">
+                                <div class="col-md-4">
+                                    <small class="text-muted d-block">Rental Duration</small>
+                                    <span class="h5 fw-bold" id="totalDays">0</span>
+                                    <span class="text-muted"> days</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <small class="text-muted d-block">Price per Day</small>
+                                    <span class="h5 fw-bold">₹ {{ car.price_per_day }}</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <small class="text-muted d-block">Total Amount</small>
+                                    <span class="h4 fw-bold" style="color: var(--deep-blue);" id="totalPrice">₹ 0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I confirm that I have read and agree to the 
+                                    <a href="{% url 'terms' %}" target="_blank">Terms & Conditions</a> and 
+                                    <a href="{% url 'privacy' %}" target="_blank">Privacy Policy</a>
+                                </label>
+                                <div class="invalid-feedback">
+                                    You must agree before submitting.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Proceed to Payment
+                            </button>
+                            <a href="{% url 'car_detail' car.id %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Booking Summary</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Car:</span>
+                        <span class="fw-bold">{{ car.brand }} {{ car.car_name }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Category:</span>
+                        <span>{{ car.get_category_display }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Base Price:</span>
+                        <span>₹ {{ car.price_per_day }}/day</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Security Deposit:</span>
+                        <span class="fw-bold">₹ 5,000</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Refundable:</span>
+                        <span class="text-success">Yes</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3">Important Information</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-3">
+                            <i class="fas fa-id-card text-primary me-2"></i>
+                            Valid driving license required at pickup
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            Free cancellation up to 24 hours before pickup
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-shield-alt text-primary me-2"></i>
+                            Comprehensive insurance included
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-tools text-primary me-2"></i>
+                            24/7 roadside assistance
+                        </li>
+                        <li>
+                            <i class="fas fa-gas-pump text-primary me-2"></i>
+                            Fuel policy: Same-to-same
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const pickupDate = document.getElementById('pickup_date');
+    const dropDate = document.getElementById('drop_date');
+    const pricePerDay = parseFloat('{{ car.price_per_day }}');
+    const totalDaysSpan = document.getElementById('totalDays');
+    const totalPriceSpan = document.getElementById('totalPrice');
+    const priceCalculation = document.getElementById('priceCalculation');
+    
+    // Set minimum dates
+    const today = new Date().toISOString().split('T')[0];
+    pickupDate.min = today;
+    dropDate.min = today;
+    
+    function calculateTotal() {
+        if (pickupDate.value && dropDate.value) {
+            const pickup = new Date(pickupDate.value);
+            const drop = new Date(dropDate.value);
+            const diffTime = Math.abs(drop - pickup);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays > 0) {
+                totalDaysSpan.textContent = diffDays;
+                const total = diffDays * pricePerDay;
+                totalPriceSpan.textContent = '₹ ' + total.toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+                priceCalculation.style.display = 'block';
+            } else {
+                totalDaysSpan.textContent = '0';
+                totalPriceSpan.textContent = '₹ 0';
+            }
+        }
+    }
+    
+    pickupDate.addEventListener('change', function() {
+        dropDate.min = this.value;
+        calculateTotal();
+    });
+    
+    dropDate.addEventListener('change', calculateTotal);
+    
+    // Form validation
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+    }, false);
+});
+</script>
+{% endblock %}

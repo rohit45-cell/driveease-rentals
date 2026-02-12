@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Terms & Conditions - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="display-4 fw-bold mb-4">Terms & Conditions</h1>
+                <p class="lead mb-4">Please read these terms carefully before using our services</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Terms Content -->
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-3 mb-4">
+                <!-- Sidebar Navigation -->
+                <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">Quick Navigation</h5>
+                        <div class="nav flex-column nav-pills">
+                            <a class="nav-link active" href="#agreement">1. Agreement</a>
+                            <a class="nav-link" href="#eligibility">2. Eligibility</a>
+                            <a class="nav-link" href="#booking">3. Booking Policy</a>
+                            <a class="nav-link" href="#payment">4. Payment Terms</a>
+                            <a class="nav-link" href="#cancellation">5. Cancellation</a>
+                            <a class="nav-link" href="#use">6. Vehicle Use</a>
+                            <a class="nav-link" href="#liability">7. Liability</a>
+                            <a class="nav-link" href="#privacy">8. Privacy</a>
+                            <a class="nav-link" href="#changes">9. Changes</a>
+                            <a class="nav-link" href="#contact">10. Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-9">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <div class="mb-5" id="agreement">
+                            <h3 class="fw-bold mb-3">1. Rental Agreement</h3>
+                            <p class="text-muted">Last Updated: January 1, 2026</p>
+                            <p>By accessing or using DriveEase Rentals services, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access our services.</p>
+                            <p>This agreement constitutes a legally binding contract between you ("Renter") and DriveEase Rentals ("Company") regarding the rental of vehicles through our platform.</p>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="eligibility">
+                            <h3 class="fw-bold mb-3">2. Eligibility Requirements</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Age:</strong> Renter must be at least 21 years old
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>License:</strong> Valid driving license held for minimum 1 year
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Identity:</strong> Valid government ID proof required
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <strong>Payment:</strong> Valid payment method for security deposit
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="booking">
+                            <h3 class="fw-bold mb-3">3. Booking Policy</h3>
+                            <p>All bookings are subject to vehicle availability. DriveEase reserves the right to cancel or modify bookings under exceptional circumstances, with full refund provided.</p>
+                            <div class="bg-light p-4 rounded-3 mt-3">
+                                <h6 class="fw-bold mb-3">Booking Confirmation:</h6>
+                                <p class="mb-2">• Booking is confirmed only after payment is successful</p>
+                                <p class="mb-2">• Confirmation details sent via email and SMS</p>
+                                <p class="mb-0">• Booking ID must be presented at pickup</p>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="payment">
+                            <h3 class="fw-bold mb-3">4. Payment Terms</h3>
+                            <p>All prices are in Indian Rupees (₹) and include applicable taxes. Payment can be made through:</p>
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-credit-card fa-2x me-3" style="color: var(--deep-blue);"></i>
+                                        <div>
+                                            <h6 class="mb-1">Credit/Debit Cards</h6>
+                                            <small class="text-muted">Visa, MasterCard, RuPay</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-mobile-alt fa-2x me-3" style="color: var(--deep-blue);"></i>
+                                        <div>
+                                            <h6 class="mb-1">UPI</h6>
+                                            <small class="text-muted">Google Pay, PhonePe, Paytm</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-university fa-2x me-3" style="color: var(--deep-blue);"></i>
+                                        <div>
+                                            <h6 class="mb-1">Net Banking</h6>
+                                            <small class="text-muted">All major banks</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-money-bill fa-2x me-3" style="color: var(--deep-blue);"></i>
+                                        <div>
+                                            <h6 class="mb-1">Cash</h6>
+                                            <small class="text-muted">At pickup location</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="cancellation">
+                            <h3 class="fw-bold mb-3">5. Cancellation Policy</h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th>Cancellation Time</th>
+                                            <th>Refund Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>> 48 hours before pickup</td>
+                                            <td><span class="text-success">100% refund</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>24-48 hours before pickup</td>
+                                            <td><span class="text-warning">75% refund</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>< 24 hours before pickup</td>
+                                            <td><span class="text-danger">No refund</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>No-show</td>
+                                            <td><span class="text-danger">No refund</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="use">
+                            <h3 class="fw-bold mb-3">6. Vehicle Use Guidelines</h3>
+                            <p>The rented vehicle must be used in accordance with all applicable laws and regulations. Prohibited uses include:</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-times-circle text-danger me-2"></i> Using the vehicle for illegal activities</li>
+                                <li class="mb-2"><i class="fas fa-times-circle text-danger me-2"></i> Sub-renting or lending to others</li>
+                                <li class="mb-2"><i class="fas fa-times-circle text-danger me-2"></i> Off-road driving</li>
+                                <li class="mb-2"><i class="fas fa-times-circle text-danger me-2"></i> Participating in races or rallies</li>
+                                <li class="mb-2"><i class="fas fa-times-circle text-danger me-2"></i> Carrying hazardous materials</li>
+                            </ul>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="liability">
+                            <h3 class="fw-bold mb-3">7. Liability and Insurance</h3>
+                            <p>All rentals include comprehensive insurance coverage. However, renter is responsible for:</p>
+                            <ul>
+                                <li>Excess/deductible amount in case of accident</li>
+                                <li>Traffic violations and fines</li>
+                                <li>Loss or damage due to negligence</li>
+                                <li>Towing and storage charges</li>
+                            </ul>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="privacy">
+                            <h3 class="fw-bold mb-3">8. Privacy Policy</h3>
+                            <p>Your privacy is important to us. We collect and process personal information in accordance with our Privacy Policy. By using our services, you consent to such collection and processing.</p>
+                            <a href="{% url 'privacy' %}" class="btn btn-link ps-0">Read our Privacy Policy →</a>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="changes">
+                            <h3 class="fw-bold mb-3">9. Changes to Terms</h3>
+                            <p>DriveEase Rentals reserves the right to modify these terms at any time. We will notify users of any material changes via email or through our platform. Continued use of our services after changes constitutes acceptance of the modified terms.</p>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="mb-5" id="contact">
+                            <h3 class="fw-bold mb-3">10. Contact Information</h3>
+                            <p>If you have any questions about these Terms, please contact us:</p>
+                            <div class="bg-light p-4 rounded-3">
+                                <p class="mb-2"><i class="fas fa-envelope me-2" style="color: var(--deep-blue);"></i> legal@driveease.com</p>
+                                <p class="mb-2"><i class="fas fa-phone me-2" style="color: var(--deep-blue);"></i> +91 98765 43210</p>
+                                <p class="mb-0"><i class="fas fa-map-marker-alt me-2" style="color: var(--deep-blue);"></i> 123 Luxury Avenue, Car City, CC 12345</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

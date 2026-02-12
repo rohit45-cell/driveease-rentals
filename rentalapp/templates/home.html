@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Premium Car Rentals{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Static Banner Image -->
+<section class="hero-section" style="background: linear-gradient(135deg, rgba(10,36,114,0.95) 0%, rgba(0,0,0,0.85) 100%), url('{% static "img/f2.png" %}'); background-size: cover; background-position: center; position: relative;">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-6 animate-fade-in-up">
+                <h1 class="display-3 fw-bold mb-4 text-white">Drive Your Journey with Confidence</h1>
+                <p class="lead mb-4 text-white-50">Experience luxury and comfort with our premium fleet of cars. Book your perfect ride today and enjoy exclusive offers.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'cars' %}" class="btn btn-gold btn-lg px-5">
+                        <i class="fas fa-car me-2"></i>Browse Cars
+                    </a>
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'signup' %}" class="btn btn-outline-light btn-lg px-5">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <img src="{% static 'img/f2.png' %}" 
+     alt="Luxury Car" 
+     class="img-fluid rounded-4 shadow-lg">
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card text-center p-4 h-100">
+                    <div class="card-body">
+                        <div class="display-4 mb-3" style="color: var(--deep-blue);">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="h2 fw-bold mb-2">{{ total_cars }}+</h3>
+                        <p class="text-muted mb-0">Premium Cars</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-4 h-100">
+                    <div class="card-body">
+                        <div class="display-4 mb-3" style="color: var(--deep-blue);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="h2 fw-bold mb-2">{{ happy_customers }}+</h3>
+                        <p class="text-muted mb-0">Happy Customers</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-4 h-100">
+                    <div class="card-body">
+                        <div class="display-4 mb-3" style="color: var(--deep-blue);">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="h2 fw-bold mb-2">{{ years_experience }}+</h3>
+                        <p class="text-muted mb-0">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Cars -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Featured Vehicles</h2>
+            <p class="lead text-muted">Choose from our finest selection of premium cars</p>
+        </div>
+        
+        <div class="row g-4">
+            {% for car in featured_cars %}
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 animate-fade-in-up">
+                        {% if car.main_image %}
+                            <img src="{{ car.main_image.url }}" class="card-img-top" alt="{{ car.car_name }}" style="height: 240px; object-fit: cover;">
+                        {% else %}
+                            <img src="{% static 'img/f3.png' %}" 
+                                 class="card-img-top" alt="{{ car.car_name }}" style="height: 240px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">{{ car.brand }} {{ car.car_name }}</h5>
+                                <span class="badge bg-primary">{{ car.category }}</span>
+                            </div>
+                            <div class="d-flex gap-3 mb-3 text-muted small">
+                                <span><i class="fas fa-calendar me-1"></i> {{ car.model_year }}</span>
+                                <span><i class="fas fa-cog me-1"></i> {{ car.transmission }}</span>
+                                <span><i class="fas fa-gas-pump me-1"></i> {{ car.fuel_type }}</span>
+                                <span><i class="fas fa-users me-1"></i> {{ car.seats }} seats</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="h4 fw-bold" style="color: var(--deep-blue);">₹ {{ car.price_per_day }}</span>
+                                    <span class="text-muted">/day</span>
+                                </div>
+                                <a href="{% url 'car_detail' car.id %}" class="btn btn-primary">
+                                    View Details <i class="fas fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-car display-1 text-muted mb-3"></i>
+                    <h3>No Cars Available</h3>
+                    <p class="text-muted">Please check back later for our premium fleet.</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="{% url 'cars' %}" class="btn btn-outline-primary btn-lg px-5">
+                View All Cars <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold">Why Choose DriveEase?</h2>
+            <p class="lead text-muted">Experience the difference with our premium services</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-5 mb-3" style="color: var(--accent-gold);">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Safe & Secure</h4>
+                        <p class="text-muted">All vehicles are thoroughly inspected and sanitized for your safety.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-5 mb-3" style="color: var(--accent-gold);">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <h4>Best Prices</h4>
+                        <p class="text-muted">Competitive rates with no hidden charges and transparent pricing.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-5 mb-3" style="color: var(--accent-gold);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>24/7 Support</h4>
+                        <p class="text-muted">Round-the-clock customer service for all your travel needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="display-5 mb-3" style="color: var(--accent-gold);">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h4>Free Cancellation</h4>
+                        <p class="text-muted">Flexible booking with free cancellation up to 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--deep-blue) 0%, #1e3a8a 100%);">
+    <div class="container text-center text-white">
+        <h2 class="display-5 fw-bold mb-4">Ready to Drive Your Dream Car?</h2>
+        <p class="lead mb-4">Join thousands of happy customers who trust DriveEase for their rental needs.</p>
+        <a href="{% url 'cars' %}" class="btn btn-gold btn-lg px-5">
+            Book Your Car Now <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Add minimal CSS for the banner -->
+<style>
+.hero-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    color: white;
+}
+
+.hero-section .text-white {
+    color: white !important;
+}
+
+.hero-section .text-white-50 {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: black;
+}
+
+/* Ensure the banner image covers full width */
+.hero-section {
+    background-blend-mode: overlay;
+    background-attachment: fixed;
+}
+</style>
+{% endblock %}

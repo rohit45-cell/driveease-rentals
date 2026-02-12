@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Status Update</title>
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0A2472 0%, #1e3a8a 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+        }
+        .content {
+            background: #ffffff;
+            padding: 40px 30px;
+            border: 1px solid #e9ecef;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .status-approved { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        .status-cancelled { background: #fff3cd; color: #856404; }
+        .status-completed { background: #cce5ff; color: #004085; }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DriveEase Rentals</h1>
+            <p>Drive Your Journey with Confidence</p>
+        </div>
+        
+        <div class="content">
+            <h2 style="color: #0A2472; font-size: 24px; margin-bottom: 10px;">Booking Status Updated</h2>
+            <p style="font-size: 16px; margin-bottom: 25px;">Dear <strong>{{ booking.user.full_name }}</strong>,</p>
+            
+            {% if booking.status == 'APPROVED' %}
+            <div style="text-align: center; margin-bottom: 30px;">
+                <span class="status-badge status-approved">✓ APPROVED</span>
+            </div>
+            <p>Good news! Your booking has been <strong style="color: #28a745;">approved</strong>. Your car is confirmed and ready for pickup.</p>
+            
+            {% elif booking.status == 'REJECTED' %}
+            <div style="text-align: center; margin-bottom: 30px;">
+                <span class="status-badge status-rejected">✗ REJECTED</span>
+            </div>
+            <p>Unfortunately, your booking has been <strong style="color: #dc3545;">rejected</strong>. Please contact support for more information.</p>
+            
+            {% elif booking.status == 'CANCELLED' %}
+            <div style="text-align: center; margin-bottom: 30px;">
+                <span class="status-badge status-cancelled">! CANCELLED</span>
+            </div>
+            <p>Your booking has been <strong style="color: #856404;">cancelled</strong> as requested. Refund will be processed within 5-7 business days.</p>
+            
+            {% elif booking.status == 'COMPLETED' %}
+            <div style="text-align: center; margin-bottom: 30px;">
+                <span class="status-badge status-completed">✓ COMPLETED</span>
+            </div>
+            <p>Your rental has been marked as <strong style="color: #004085;">completed</strong>. Thank you for choosing DriveEase Rentals!</p>
+            <p>We'd love to hear about your experience. Please leave a review for the car you rented.</p>
+            <div style="text-align: center; margin-top: 25px;">
+                <a href="http://127.0.0.1:8000/add-review/{{ booking.car.id }}/" style="display: inline-block; background: #F4B942; color: #000; text-decoration: none; padding: 12px 30px; border-radius: 50px; font-weight: 600;">
+                    Write a Review →
+                </a>
+            </div>
+            {% endif %}
+            
+            <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; margin-top: 30px;">
+                <h3 style="color: #0A2472; font-size: 18px; margin-top: 0; margin-bottom: 15px;">📋 Booking Summary</h3>
+                <p style="margin-bottom: 5px;"><strong>Booking ID:</strong> {{ booking.booking_id }}</p>
+                <p style="margin-bottom: 5px;"><strong>Car:</strong> {{ booking.car.brand }} {{ booking.car.car_name }}</p>
+                <p style="margin-bottom: 5px;"><strong>Dates:</strong> {{ booking.pickup_date|date:"d M Y" }} - {{ booking.drop_date|date:"d M Y" }}</p>
+                <p style="margin-bottom: 0;"><strong>Total Amount:</strong> ₹ {{ booking.total_price|floatformat:2 }}</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="http://127.0.0.1:8000/booking/{{ booking.booking_id }}/" style="display: inline-block; background: #0A2472; color: white; text-decoration: none; padding: 12px 30px; border-radius: 50px; font-weight: 600;">
+                    View Booking Details
+                </a>
+            </div>
+            
+            <div class="footer">
+                <p>© 2026 DriveEase Rentals. All rights reserved.</p>
+                <p style="margin-top: 10px;">Designed & Developed by <strong style="color: #F4B942;">Ganesh-45</strong></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

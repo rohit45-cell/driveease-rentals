@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cancel Booking - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-exclamation-triangle fa-4x text-warning"></i>
+                    </div>
+                    
+                    <h2 class="fw-bold mb-3">Cancel Booking</h2>
+                    <p class="lead mb-4">Are you sure you want to cancel booking <span class="fw-bold">#{{ booking.booking_id }}</span>?</p>
+                    
+                    <div class="bg-light p-4 rounded-3 mb-4 text-start">
+                        <h6 class="fw-bold mb-3">Booking Summary:</h6>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Car:</span>
+                            <span class="fw-bold">{{ booking.car.brand }} {{ booking.car.car_name }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Pickup Date:</span>
+                            <span>{{ booking.pickup_date|date:"d M Y" }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Total Amount:</span>
+                            <span class="fw-bold">₹ {{ booking.total_price }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Payment Status:</span>
+                            {% if booking.payment_status == 'PAID' %}
+                                <span class="badge bg-success">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-info-circle me-2"></i>
+                        {% if booking.payment_status == 'PAID' %}
+                            This booking has been paid. Cancellation will initiate a refund as per our cancellation policy.
+                        {% else %}
+                            This booking has not been paid yet. Cancellation will release the car for other customers.
+                        {% endif %}
+                    </div>
+                    
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-danger flex-grow-1">
+                                <i class="fas fa-check-circle me-2"></i>Yes, Cancel Booking
+                            </button>
+                            <a href="{% url 'booking_detail' booking.booking_id %}" class="btn btn-outline-secondary flex-grow-1">
+                                <i class="fas fa-times-circle me-2"></i>No, Go Back
+                            </a>
+                        </div>
+                    </form>
+                    
+                    <hr class="my-4">
+                    
+                    <div class="text-start">
+                        <h6 class="fw-bold mb-3">Cancellation Policy:</h6>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-success me-2"></i>
+                                Free cancellation up to 48 hours before pickup
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-warning me-2"></i>
+                                75% refund for cancellation 24-48 hours before pickup
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-check-circle text-danger me-2"></i>
+                                No refund for cancellation less than 24 hours before pickup
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

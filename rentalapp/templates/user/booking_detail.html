@@ -1,0 +1,370 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Booking Details - DriveEase Rentals{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'booking_history' %}">My Bookings</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Booking #{{ booking.booking_id }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Booking Status Card -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h3 class="fw-bold mb-1">Booking #{{ booking.booking_id }}</h3>
+                            <p class="text-muted mb-0">Booked on {{ booking.created_at|date:"d M Y, h:i A" }}</p>
+                        </div>
+                        <div>
+                            {% if booking.status == 'PENDING' %}
+                                <span class="badge bg-warning px-4 py-3 fs-6">Pending Approval</span>
+                            {% elif booking.status == 'APPROVED' %}
+                                <span class="badge bg-success px-4 py-3 fs-6">Approved</span>
+                            {% elif booking.status == 'COMPLETED' %}
+                                <span class="badge bg-info px-4 py-3 fs-6">Completed</span>
+                            {% elif booking.status == 'CANCELLED' %}
+                                <span class="badge bg-danger px-4 py-3 fs-6">Cancelled</span>
+                            {% elif booking.status == 'REJECTED' %}
+                                <span class="badge bg-dark px-4 py-3 fs-6">Rejected</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="booking-progress mb-4">
+                        <div class="d-flex justify-content-between">
+                            <div class="step {% if booking.payment_status == 'PAID' %}completed{% elif booking.status != 'CANCELLED' and booking.status != 'REJECTED' %}active{% endif %}">
+                                <div class="step-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="step-label">Payment</div>
+                            </div>
+                            <div class="step {% if booking.status == 'APPROVED' or booking.status == 'COMPLETED' %}completed{% elif booking.status == 'PENDING' %}active{% endif %}">
+                                <div class="step-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="step-label">Approval</div>
+                            </div>
+                            <div class="step {% if booking.status == 'COMPLETED' %}completed{% elif booking.status == 'APPROVED' %}active{% endif %}">
+                                <div class="step-icon">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div class="step-label">Trip</div>
+                            </div>
+                            <div class="step {% if booking.status == 'COMPLETED' %}completed{% endif %}">
+                                <div class="step-icon">
+                                    <i class="fas fa-flag-checkered"></i>
+                                </div>
+                                <div class="step-label">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if booking.status == 'PENDING' %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-clock me-2"></i>
+                            Your booking is pending approval from our team. We'll notify you once it's confirmed.
+                        </div>
+                    {% elif booking.status == 'APPROVED' %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            Your booking is confirmed! Please arrive at the pickup location with your documents.
+                        </div>
+                    {% elif booking.status == 'COMPLETED' %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-star me-2"></i>
+                            Your trip is complete! Please share your experience by leaving a review.
+                            <a href="{% url 'add_review' booking.car.id %}" class="alert-link ms-2">Write a Review →</a>
+                        </div>
+                    {% elif booking.status == 'CANCELLED' %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-times-circle me-2"></i>
+                            This booking has been cancelled.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Car Details -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Car Details</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-4">
+                            {% if booking.car.main_image %}
+                                <img src="{{ booking.car.main_image.url }}" 
+                                     alt="{{ booking.car.car_name }}" 
+                                     class="img-fluid rounded-3 w-100"
+                                     style="height: 150px; object-fit: cover;">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2" 
+                                     alt="{{ booking.car.car_name }}" 
+                                     class="img-fluid rounded-3 w-100"
+                                     style="height: 150px; object-fit: cover;">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-8">
+                            <h4 class="fw-bold mb-2">{{ booking.car.brand }} {{ booking.car.car_name }}</h4>
+                            <p class="text-muted mb-3">{{ booking.car.model_year }} • {{ booking.car.category }}</p>
+                            
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-cog text-primary me-2"></i>
+                                        <span>{{ booking.car.transmission }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-gas-pump text-primary me-2"></i>
+                                        <span>{{ booking.car.fuel_type }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-users text-primary me-2"></i>
+                                        <span>{{ booking.car.seats }} Seats</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-calendar text-primary me-2"></i>
+                                        <span>{{ booking.car.model_year }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="{% url 'car_detail' booking.car.id %}" class="btn btn-link ps-0 mt-3">
+                                View Car Details <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Location Details -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Trip Details</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                        <i class="fas fa-map-marker-alt text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Pickup Location</h6>
+                                    <p class="text-muted mb-1">{{ booking.pickup_location }}</p>
+                                    <small class="text-muted">{{ booking.pickup_date|date:"l, d M Y" }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                        <i class="fas fa-flag-checkered text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Drop Location</h6>
+                                    <p class="text-muted mb-1">{{ booking.drop_location }}</p>
+                                    <small class="text-muted">{{ booking.drop_date|date:"l, d M Y" }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                        <i class="fas fa-clock text-primary"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="fw-bold mb-1">Rental Duration</h6>
+                                    <p class="text-muted mb-0">{{ booking.total_days }} days</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Price Summary -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Price Summary</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Car Rental ({{ booking.total_days }} days)</span>
+                        <span class="fw-bold">₹ {{ booking.total_price }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Insurance</span>
+                        <span class="text-success">Included</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">GST (18%)</span>
+                        <span>₹ {{ booking.total_price|floatformat:2 }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="h5 fw-bold">Total Amount</span>
+                        <span class="h5 fw-bold" style="color: var(--deep-blue);">₹ {{ booking.total_price|add:booking.total_price|floatformat:2 }}</span>
+                    </div>
+                    
+                    <div class="bg-light p-3 rounded-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Payment Status</span>
+                            {% if booking.payment_status == 'PAID' %}
+                                <span class="badge bg-success">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </div>
+                        {% if booking.payment %}
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Payment Method</span>
+                                <span>{{ booking.payment.payment_method }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <span class="text-muted">Transaction ID</span>
+                                <span class="small">{{ booking.payment.payment_id }}</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-grid gap-3">
+                        {% if booking.payment_status == 'PAID' %}
+                            <a href="{% url 'download_invoice' booking.booking_id %}" class="btn btn-outline-primary">
+                                <i class="fas fa-file-pdf me-2"></i>Download Invoice
+                            </a>
+                        {% endif %}
+                        
+                        {% if booking.payment_status != 'PAID' and booking.status != 'CANCELLED' and booking.status != 'REJECTED' %}
+                            <a href="{% url 'make_payment' booking.booking_id %}" class="btn btn-success">
+                                <i class="fas fa-credit-card me-2"></i>Complete Payment
+                            </a>
+                        {% endif %}
+                        
+                        {% if booking.status == 'PENDING' or booking.status == 'APPROVED' %}
+                            <a href="{% url 'cancel_booking' booking.booking_id %}" class="btn btn-outline-danger">
+                                <i class="fas fa-times me-2"></i>Cancel Booking
+                            </a>
+                        {% endif %}
+                        
+                        <a href="{% url 'booking_history' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Bookings
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Support -->
+            <div class="card border-0 shadow-sm mt-4 bg-primary text-white">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3">Need Help?</h6>
+                    <p class="small mb-3">Our support team is available 24/7 to assist you.</p>
+                    <div class="d-grid">
+                        <a href="{% url 'contact' %}" class="btn btn-light">
+                            <i class="fas fa-headset me-2"></i>Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.booking-progress {
+    position: relative;
+    padding: 20px 0;
+}
+
+.booking-progress .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.booking-progress .step:not(:last-child):before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: -50%;
+    width: 100%;
+    height: 2px;
+    background: #e9ecef;
+    z-index: 1;
+}
+
+.booking-progress .step.completed:not(:last-child):before {
+    background: var(--accent-gold);
+}
+
+.booking-progress .step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.booking-progress .step.active .step-icon {
+    background: var(--deep-blue);
+    color: white;
+}
+
+.booking-progress .step.completed .step-icon {
+    background: var(--accent-gold);
+    color: white;
+}
+
+.booking-progress .step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.booking-progress .step.active .step-label {
+    color: var(--deep-blue);
+    font-weight: 700;
+}
+
+.booking-progress .step.completed .step-label {
+    color: var(--accent-gold);
+}
+</style>
+{% endblock %}

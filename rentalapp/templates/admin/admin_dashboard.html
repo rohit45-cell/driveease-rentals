@@ -1,0 +1,812 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - DriveEase Rentals{% endblock %}
+
+{% block extra_css %}
+<!-- Chart.js CDN - Ensure it's loaded -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-5">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-2">Welcome, {{ user.full_name }}!</h2>
+                    <p class="text-muted mb-0">Admin Dashboard - Complete Control Over Your Rental Business</p>
+                </div>
+                <div>
+                    <span class="badge bg-primary px-4 py-3 fs-6">
+                        <i class="fas fa-calendar-alt me-2"></i>{{ user.last_login|date:"l, d M Y" }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CAR STATISTICS CARDS ========== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="fw-bold mb-3"><i class="fas fa-car me-2" style="color: var(--accent-gold);"></i>Car Fleet Overview</h5>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                <i class="fas fa-car fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Total Cars</h6>
+                            <h2 class="fw-bold mb-0">{{ total_cars }}</h2>
+                            <small class="text-primary">in fleet</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Available Cars</h6>
+                            <h2 class="fw-bold mb-0">{{ available_cars }}</h2>
+                            <small class="text-success">ready to book</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                                <i class="fas fa-calendar-check fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Booked Cars</h6>
+                            <h2 class="fw-bold mb-0">{{ booked_cars }}</h2>
+                            <small class="text-warning">currently rented</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-info bg-opacity-10 p-3">
+                                <i class="fas fa-tag fa-2x text-info"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Categories</h6>
+                            <h2 class="fw-bold mb-0">{{ category_labels|length }}</h2>
+                            <small class="text-info">car types</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== USER STATISTICS CARDS ========== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="fw-bold mb-3"><i class="fas fa-users me-2" style="color: var(--accent-gold);"></i>User Management</h5>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                <i class="fas fa-users fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Total Users</h6>
+                            <h2 class="fw-bold mb-0">{{ total_users }}</h2>
+                            <small class="text-primary">registered</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-success bg-opacity-10 p-3">
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Active Users</h6>
+                            <h2 class="fw-bold mb-0">{{ active_users }}</h2>
+                            <small class="text-success">{{ inactive_users }} inactive</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                                <i class="fas fa-id-card fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Verified Users</h6>
+                            <h2 class="fw-bold mb-0">{{ verified_users }}</h2>
+                            <small class="text-warning">{{ unverified_users }} pending</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-danger bg-opacity-10 p-3">
+                                <i class="fas fa-crown fa-2x text-danger"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Admins</h6>
+                            <h2 class="fw-bold mb-0">{{ admin_users }}</h2>
+                            <small class="text-danger">administrators</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== BOOKING STATISTICS CARDS ========== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="fw-bold mb-3"><i class="fas fa-calendar-check me-2" style="color: var(--accent-gold);"></i>Booking Overview</h5>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-xl-2 col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-1">Total</h6>
+                    <h3 class="fw-bold mb-0">{{ total_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+            <div class="card border-0 shadow-sm h-100 bg-warning bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Pending</h6>
+                    <h3 class="fw-bold mb-0">{{ pending_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+            <div class="card border-0 shadow-sm h-100 bg-success bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Approved</h6>
+                    <h3 class="fw-bold mb-0">{{ approved_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+            <div class="card border-0 shadow-sm h-100 bg-info bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Completed</h6>
+                    <h3 class="fw-bold mb-0">{{ completed_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+            <div class="card border-0 shadow-sm h-100 bg-danger bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Cancelled</h6>
+                    <h3 class="fw-bold mb-0">{{ cancelled_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+            <div class="card border-0 shadow-sm h-100 bg-dark bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Rejected</h6>
+                    <h3 class="fw-bold mb-0">{{ rejected_bookings }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== REVENUE STATISTICS CARDS ========== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="fw-bold mb-3"><i class="fas fa-rupee-sign me-2" style="color: var(--accent-gold);"></i>Revenue & Payments</h5>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-primary bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Total Revenue</h6>
+                    <h2 class="fw-bold mb-0">₹ {{ total_revenue|floatformat:0 }}</h2>
+                    <small class="text-white-50">lifetime earnings</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-success bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Successful Payments</h6>
+                    <h2 class="fw-bold mb-0">{{ successful_payments }}</h2>
+                    <small class="text-white-50">transactions</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-warning bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Pending Payments</h6>
+                    <h2 class="fw-bold mb-0">{{ pending_payments }}</h2>
+                    <small class="text-white-50">awaiting</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100 bg-info bg-gradient text-white">
+                <div class="card-body">
+                    <h6 class="text-white-50 mb-1">Total Payments</h6>
+                    <h2 class="fw-bold mb-0">{{ total_payments }}</h2>
+                    <small class="text-white-50">all transactions</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== REVIEW STATISTICS CARDS ========== -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h5 class="fw-bold mb-3"><i class="fas fa-star me-2" style="color: var(--accent-gold);"></i>Customer Reviews</h5>
+        </div>
+    </div>
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-primary bg-opacity-10 p-3">
+                                <i class="fas fa-star fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Total Reviews</h6>
+                            <h2 class="fw-bold mb-0">{{ total_reviews }}</h2>
+                            <small class="text-primary">feedback</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="rounded-circle bg-warning bg-opacity-10 p-3">
+                                <i class="fas fa-star-half-alt fa-2x text-warning"></i>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="text-muted mb-1">Average Rating</h6>
+                            <h2 class="fw-bold mb-0">{{ avg_rating }}/5</h2>
+                            <small class="text-warning">out of 5</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6 col-md-12">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-2">Rating Distribution</h6>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <span class="badge bg-success p-3">5★ {{ five_star_reviews }}</span>
+                        <span class="badge bg-info p-3">4★ {{ four_star_reviews }}</span>
+                        <span class="badge bg-primary p-3">3★ {{ three_star_reviews }}</span>
+                        <span class="badge bg-warning p-3">2★ {{ two_star_reviews }}</span>
+                        <span class="badge bg-danger p-3">1★ {{ one_star_reviews }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CHARTS SECTION ========== -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Monthly Revenue Trend</h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 350px; position: relative;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    {% if not monthly_revenue or monthly_revenue == '[0,0,0,0,0,0]' %}
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="fas fa-info-circle me-2"></i> No revenue data available yet. Complete some bookings to see charts.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Most Booked Cars</h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 350px; position: relative;">
+                        <canvas id="mostBookedChart"></canvas>
+                    </div>
+                    {% if not most_booked_data or most_booked_data == '[]' %}
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="fas fa-info-circle me-2"></i> No booking data available yet. Complete some bookings to see charts.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-xl-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Booking Status Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 350px; position: relative;">
+                        <canvas id="bookingStatusChart"></canvas>
+                    </div>
+                    {% if not booking_status_data.data or booking_status_data.data == '[0,0,0,0,0]' %}
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="fas fa-info-circle me-2"></i> No booking data available yet.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Car Category Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div style="height: 350px; position: relative;">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    {% if not category_data or category_data == '[]' %}
+                    <div class="alert alert-info mt-3 mb-0">
+                        <i class="fas fa-info-circle me-2"></i> Add cars to different categories to see distribution.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== RECENT ACTIVITIES ========== -->
+    <div class="row g-4">
+        <div class="col-xl-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">Recent Bookings</h5>
+                    <a href="{% url 'manage_bookings' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Customer</th>
+                                    <th>Car</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in recent_bookings %}
+                                <tr>
+                                    <td>
+                                        <span class="fw-bold">{{ booking.booking_id }}</span>
+                                        <br>
+                                        <small class="text-muted">{{ booking.created_at|timesince }} ago</small>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            {% if booking.user.profile_pic %}
+                                                <img src="{{ booking.user.profile_pic.url }}" alt="{{ booking.user.full_name }}" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                            {% else %}
+                                                <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px;">
+                                                    <span class="small fw-bold text-primary">{{ booking.user.full_name|first }}</span>
+                                                </div>
+                                            {% endif %}
+                                            <span>{{ booking.user.full_name|truncatechars:20 }}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{ booking.car.brand }} {{ booking.car.car_name }}</td>
+                                    <td>
+                                        {% if booking.status == 'PENDING' %}
+                                            <span class="badge bg-warning">Pending</span>
+                                        {% elif booking.status == 'APPROVED' %}
+                                            <span class="badge bg-success">Approved</span>
+                                        {% elif booking.status == 'COMPLETED' %}
+                                            <span class="badge bg-info">Completed</span>
+                                        {% elif booking.status == 'CANCELLED' %}
+                                            <span class="badge bg-danger">Cancelled</span>
+                                        {% elif booking.status == 'REJECTED' %}
+                                            <span class="badge bg-dark">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'booking_approval' booking.booking_id %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        <p class="text-muted mb-0">No recent bookings</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">New Users</h5>
+                    <a href="{% url 'manage_users' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in recent_users %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            {% if user.profile_pic %}
+                                                <img src="{{ user.profile_pic.url }}" alt="{{ user.full_name }}" class="rounded-circle me-2" style="width: 30px; height: 30px; object-fit: cover;">
+                                            {% else %}
+                                                <div class="rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px;">
+                                                    <span class="small fw-bold text-primary">{{ user.full_name|first }}</span>
+                                                </div>
+                                            {% endif %}
+                                            <span>{{ user.full_name|truncatechars:20 }}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{ user.email|truncatechars:25 }}</td>
+                                    <td>
+                                        <small>{{ user.date_joined|timesince }} ago</small>
+                                    </td>
+                                    <td>
+                                        {% if user.is_active %}
+                                            <span class="badge bg-success">Active</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Inactive</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'view_user_details' user.id %}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">
+                                        <p class="text-muted mb-0">No new users</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== QUICK ACTIONS ========== -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-6">
+                            <a href="{% url 'add_car' %}" class="btn btn-outline-primary w-100 py-3">
+                                <i class="fas fa-plus-circle me-2"></i>Add New Car
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <a href="{% url 'manage_bookings' %}?status=pending" class="btn btn-outline-warning w-100 py-3">
+                                <i class="fas fa-clock me-2"></i>Pending Bookings
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <a href="{% url 'reports' %}" class="btn btn-outline-info w-100 py-3">
+                                <i class="fas fa-chart-bar me-2"></i>Generate Reports
+                            </a>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <a href="{% url 'audit_logs' %}" class="btn btn-outline-secondary w-100 py-3">
+                                <i class="fas fa-history me-2"></i>View Audit Logs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Wait for DOM to be fully loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Admin Dashboard Loaded');
+    
+    // ========== SAFE JSON PARSING ==========
+    function safeJSONParse(data, defaultValue = []) {
+        try {
+            return JSON.parse(data);
+        } catch (e) {
+            console.error('JSON Parse Error:', e);
+            return defaultValue;
+        }
+    }
+    
+    // ========== GET DATA FROM DJANGO ==========
+    var months = safeJSONParse('{{ months|safe }}', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']);
+    var monthlyRevenue = safeJSONParse('{{ monthly_revenue|safe }}', [0, 0, 0, 0, 0, 0]);
+    var mostBookedLabels = safeJSONParse('{{ most_booked_labels|safe }}', []);
+    var mostBookedData = safeJSONParse('{{ most_booked_data|safe }}', []);
+    var bookingStatusData = safeJSONParse('{{ booking_status_data|safe }}', {labels: [], data: []});
+    var categoryLabels = safeJSONParse('{{ category_labels|safe }}', []);
+    var categoryData = safeJSONParse('{{ category_data|safe }}', []);
+    
+    console.log('Months:', months);
+    console.log('Revenue:', monthlyRevenue);
+    console.log('Most Booked Labels:', mostBookedLabels);
+    console.log('Most Booked Data:', mostBookedData);
+    console.log('Booking Status:', bookingStatusData);
+    console.log('Category Labels:', categoryLabels);
+    console.log('Category Data:', categoryData);
+    
+    // ========== 1. MONTHLY REVENUE CHART ==========
+    var revenueCtx = document.getElementById('revenueChart');
+    if (revenueCtx) {
+        revenueCtx = revenueCtx.getContext('2d');
+        
+        // Check if we have data
+        var hasRevenueData = monthlyRevenue.some(function(val) { return val > 0; });
+        
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Revenue (₹)',
+                    data: monthlyRevenue,
+                    borderColor: '#0A2472',
+                    backgroundColor: 'rgba(10, 36, 114, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#0A2472',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return '₹ ' + context.raw.toLocaleString('en-IN');
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '₹ ' + value.toLocaleString('en-IN');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // ========== 2. MOST BOOKED CARS CHART ==========
+    var mostBookedCtx = document.getElementById('mostBookedChart');
+    if (mostBookedCtx && mostBookedLabels.length > 0 && mostBookedData.length > 0) {
+        mostBookedCtx = mostBookedCtx.getContext('2d');
+        
+        new Chart(mostBookedCtx, {
+            type: 'bar',
+            data: {
+                labels: mostBookedLabels,
+                datasets: [{
+                    label: 'Number of Bookings',
+                    data: mostBookedData,
+                    backgroundColor: 'rgba(244, 185, 66, 0.8)',
+                    borderColor: '#F4B942',
+                    borderWidth: 1,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    }
+    
+    // ========== 3. BOOKING STATUS CHART ==========
+    var statusCtx = document.getElementById('bookingStatusChart');
+    if (statusCtx && bookingStatusData.labels && bookingStatusData.data) {
+        statusCtx = statusCtx.getContext('2d');
+        
+        new Chart(statusCtx, {
+            type: 'pie',
+            data: {
+                labels: bookingStatusData.labels,
+                datasets: [{
+                    data: bookingStatusData.data,
+                    backgroundColor: [
+                        '#FFC107',  // Pending - Yellow
+                        '#28A745',  // Approved - Green
+                        '#17A2B8',  // Completed - Blue
+                        '#DC3545',  // Cancelled - Red
+                        '#6C757D'   // Rejected - Gray
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+    
+    // ========== 4. CATEGORY DISTRIBUTION CHART ==========
+    var categoryCtx = document.getElementById('categoryChart');
+    if (categoryCtx && categoryLabels.length > 0 && categoryData.length > 0) {
+        categoryCtx = categoryCtx.getContext('2d');
+        
+        // Generate colors for categories
+        var colors = [
+            '#0A2472', '#F4B942', '#28A745', '#DC3545', 
+            '#17A2B8', '#6C757D', '#FD7E14', '#6610F2',
+            '#E83E8C', '#20C997'
+        ];
+        
+        new Chart(categoryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    data: categoryData,
+                    backgroundColor: colors.slice(0, categoryLabels.length),
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+}
+.bg-gradient {
+    background: linear-gradient(45deg, var(--bs-primary) 0%, var(--bs-primary-dark) 100%);
+}
+.text-white-50 {
+    color: rgba(255,255,255,0.8) !important;
+}
+.badge {
+    font-weight: 500;
+    padding: 8px 16px;
+}
+canvas {
+    max-width: 100%;
+    height: auto !important;
+}
+</style>
+{% endblock %}
